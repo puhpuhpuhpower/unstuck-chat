@@ -1,0 +1,278 @@
+# UNSTUCK Chat Platform — Complete Setup Guide
+# Written for someone who has never coded before
+# Every command is copy-paste ready
+
+=====================================================================
+WHAT YOU'RE SETTING UP
+=====================================================================
+
+A real, working private chat platform with:
+  - Student side: visit website → get anonymous username → chat with a coach
+  - Coach side:   log in → toggle availability → get matched with students → chat
+  - Multiple private chat rooms running simultaneously
+  - iMessage-style bubbles, real-time delivery, mobile-friendly
+
+Time to set up: about 2 hours
+Cost to run: FREE (Supabase free tier + Vercel free tier)
+
+=====================================================================
+STEP 1 — CREATE YOUR ACCOUNTS (30 minutes)
+=====================================================================
+
+You need three free accounts. Create them in this order.
+
+1. GITHUB — github.com
+   → Click "Sign up"
+   → Use your personal email
+   → This stores your code online
+
+2. SUPABASE — supabase.com
+   → Click "Start your project"
+   → Sign in with GitHub (easier)
+   → This is your database
+
+3. VERCEL — vercel.com
+   → Click "Sign up"
+   → Sign in with GitHub
+   → This publishes your website
+
+=====================================================================
+STEP 2 — SET UP SUPABASE (20 minutes)
+=====================================================================
+
+1. Go to supabase.com → click "New project"
+2. Name it: unstuck-chat
+3. Choose a strong database password (save it somewhere)
+4. Choose a region close to you (US West for California)
+5. Click "Create new project" — wait 2 minutes for it to set up
+
+6. Once it's ready, click "SQL Editor" in the left sidebar
+7. Open the file called: supabase_schema.sql
+8. Copy EVERYTHING in that file
+9. Paste it into the SQL Editor
+10. Click "Run" (the green button)
+    → You should see "Success. No rows returned"
+    → If you see errors, paste them into Claude and ask for help
+
+11. Get your API keys:
+    → Go to Settings (gear icon) → API
+    → Copy the "Project URL" — looks like: https://xxxxx.supabase.co
+    → Copy the "anon public" key — a long string starting with eyJ...
+
+=====================================================================
+STEP 3 — INSTALL TOOLS ON YOUR COMPUTER (20 minutes)
+=====================================================================
+
+You need two programs. Download and install both:
+
+1. NODE.JS — nodejs.org
+   → Download the "LTS" version
+   → Run the installer, click Next through everything
+
+2. VS CODE — code.visualstudio.com
+   → Download for your OS
+   → Install it
+
+Verify they installed:
+   → Press Windows key → type "cmd" → press Enter
+   → On Mac: press Cmd+Space → type "terminal" → press Enter
+   → Type this and press Enter:
+     node --version
+   → You should see something like: v20.11.0
+   → If you see "not recognized" — reinstall Node.js
+
+=====================================================================
+STEP 4 — GET THE CODE RUNNING (20 minutes)
+=====================================================================
+
+1. Download this entire "unstuck-chat" folder to your computer
+   → Put it in your Documents folder
+
+2. Open VS Code
+   → Go to File → Open Folder
+   → Select the unstuck-chat folder
+
+3. Open Terminal inside VS Code:
+   → Go to Terminal → New Terminal
+   → A black panel will appear at the bottom
+
+4. In that terminal, type this and press Enter:
+   npm install
+   → Wait for it to finish (might take 1-2 minutes)
+   → You'll see a lot of text scroll by — that's normal
+
+5. Set up your environment file:
+   → In VS Code, find the file called ".env.example"
+   → Right-click it → "Copy"
+   → Right-click in the file panel → "Paste"
+   → Rename the copy to just: .env (remove the ".example" part)
+   → Open .env
+   → Replace "your_supabase_project_url_here" with your Project URL
+   → Replace "your_supabase_anon_key_here" with your anon key
+   → Save the file (Ctrl+S or Cmd+S)
+
+6. Start the development server:
+   → In the terminal, type:
+   npm run dev
+   → You'll see something like:
+     Local:   http://localhost:5173/
+   → Open that URL in your browser
+   → You should see the UNSTUCK landing page!
+
+=====================================================================
+STEP 5 — TEST IT (10 minutes)
+=====================================================================
+
+Test the student side:
+1. Open http://localhost:5173/ in your browser
+2. You'll see the landing page with a random username
+3. Click "Start chatting"
+   → If it says "No coaches available" — that's correct! No coaches are online yet.
+
+Test the coach side:
+1. Open http://localhost:5173/coach
+2. Click "Create account"
+3. Enter a username (e.g. "CoachAlex") and a password
+4. You'll land on the coach dashboard
+5. Click the availability toggle to go available
+6. Now go back to the student tab and try again
+   → It should find your coach and open a chat!
+
+Test the chat:
+1. Student sends a message → coach should see it instantly
+2. Coach replies → student should see it instantly
+3. Real-time, private, iMessage-style
+
+=====================================================================
+STEP 6 — PUBLISH TO THE INTERNET (20 minutes)
+=====================================================================
+
+Right now it only works on your computer. To put it online:
+
+1. Push your code to GitHub:
+   → In VS Code terminal:
+   git init
+   git add .
+   git commit -m "Initial UNSTUCK chat platform"
+
+   → Go to github.com → click "+" → "New repository"
+   → Name it: unstuck-chat
+   → Click "Create repository"
+   → Copy the commands it shows under "push an existing repository"
+   → Paste them into your VS Code terminal and press Enter
+
+2. Deploy to Vercel:
+   → Go to vercel.com → click "New Project"
+   → Import your unstuck-chat repository from GitHub
+   → Before clicking Deploy, click "Environment Variables"
+   → Add:
+     Name: VITE_SUPABASE_URL
+     Value: (your Supabase project URL)
+
+     Name: VITE_SUPABASE_ANON_KEY
+     Value: (your Supabase anon key)
+   → Click "Deploy"
+   → Wait 1-2 minutes
+   → You'll get a URL like: unstuck-chat.vercel.app
+   → That's your live website!
+
+3. Get a real domain (optional but recommended):
+   → Go to namecheap.com or porkbun.com
+   → Search for: unstuck.app or unstuck-chat.com
+   → Buy one (~$12/year)
+   → In Vercel: Settings → Domains → Add your domain
+   → Follow the instructions to connect it
+
+=====================================================================
+SUPABASE: ENABLE ANONYMOUS AUTH
+=====================================================================
+
+One more thing you MUST do in Supabase for students to sign in:
+
+1. Go to your Supabase project
+2. Click "Authentication" in the left sidebar
+3. Click "Providers"
+4. Find "Anonymous" and toggle it ON
+5. Click Save
+
+This lets students sign in without an email or password.
+
+=====================================================================
+HOW THE PLATFORM WORKS — QUICK SUMMARY
+=====================================================================
+
+STUDENT FLOW:
+  1. Student visits your website
+  2. Gets a random anonymous username (e.g. "QuietRiver42")
+  3. Clicks "Start chatting"
+  4. Platform finds a random available coach
+  5. Private chat room opens — just the two of them
+  6. Either person can end the session
+
+COACH FLOW:
+  1. Coach goes to yoursite.com/coach
+  2. Logs in with their username and password
+  3. Toggles "available" on their dashboard
+  4. Students automatically get matched to them
+  5. Coach clicks the student card to open the chat
+  6. Real-time private conversation
+
+PRIVACY:
+  - Students never share their real name
+  - Coaches only see the anonymous username
+  - Each conversation is completely isolated
+  - No conversation can be seen by anyone outside the two participants
+
+=====================================================================
+IF SOMETHING DOESN'T WORK
+=====================================================================
+
+Most common issues:
+
+❌ "Missing Supabase environment variables"
+   → Your .env file is wrong or missing
+   → Make sure it's called ".env" not ".env.example"
+   → Make sure you filled in both values
+
+❌ "No coaches available" even when coach is online
+   → Make sure the coach toggled the availability button
+   → Check Supabase → Table Editor → profiles → is_available column
+
+❌ Messages not appearing in real-time
+   → Make sure you ran the SQL schema — specifically the REALTIME section
+   → Go to Supabase → Database → Replication → check messages table is enabled
+
+❌ Can't log in as coach
+   → Make sure you created the coach account with "Create account" first
+   → Password must be 8+ characters
+
+For any other error:
+   → Copy the exact error message
+   → Paste it into Claude and ask: "I'm building the UNSTUCK chat platform and getting this error: [paste error]"
+   → Claude will tell you exactly what to fix
+
+=====================================================================
+FILE STRUCTURE — WHAT EVERYTHING DOES
+=====================================================================
+
+unstuck-chat/
+├── index.html                 → The HTML shell your app lives in
+├── vite.config.js             → Build tool configuration
+├── package.json               → List of packages your app needs
+├── .env.example               → Template for your secret keys
+├── supabase_schema.sql        → Paste this into Supabase SQL Editor
+└── src/
+    ├── main.jsx               → Entry point — starts the app
+    ├── App.jsx                → Routing — which page shows when
+    ├── index.css              → All the styling (colors, layout, etc.)
+    ├── lib/
+    │   └── supabase.js        → Connects your app to Supabase
+    ├── pages/
+    │   ├── Landing.jsx        → Student landing page (anonymous signup)
+    │   ├── StudentChat.jsx    → Student's chat experience
+    │   ├── CoachLogin.jsx     → Coach login/signup page
+    │   ├── CoachDashboard.jsx → Coach sees their active sessions
+    │   └── CoachChat.jsx      → Coach's chat with a student
+    └── components/
+        └── ChatWindow.jsx     → The actual iMessage-style chat UI
+                                 (used by both student and coach pages)
